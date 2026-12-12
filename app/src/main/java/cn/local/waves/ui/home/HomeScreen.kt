@@ -44,6 +44,7 @@ import cn.local.waves.ui.common.WavesBackdrop
 import cn.local.waves.ui.common.WavesButton
 import cn.local.waves.ui.common.WavesTopBar
 import cn.local.waves.ui.common.countdownText
+import cn.local.waves.ui.common.remainingText
 import cn.local.waves.ui.common.rememberNow
 import cn.local.waves.ui.theme.Accent
 import cn.local.waves.ui.theme.Danger
@@ -165,13 +166,13 @@ fun HomeScreen(
                                 Text("暂无进行中的挑战", color = TextSub)
                             } else {
                                 if (tower != null) {
-                                    ChallengeLine(tower, daily.towerCur, daily.towerTotal, daily.towerEndAt, now)
+                                    ChallengeLine(tower, daily.towerCur, daily.towerTotal, daily.towerEndAt)
                                 }
                                 if (tower != null && slash != null) {
                                     Box(Modifier.fillMaxWidth().height(1.dp).background(cn.local.waves.ui.theme.Stroke))
                                 }
                                 if (slash != null) {
-                                    ChallengeLine(slash, daily.slashCur, daily.slashTotal, daily.slashEndAt, now)
+                                    ChallengeLine(slash, daily.slashCur, daily.slashTotal, daily.slashEndAt)
                                 }
                             }
                         }
@@ -361,7 +362,7 @@ private fun AccountHero(
 }
 
 @Composable
-private fun ChallengeLine(name: String, cur: Int, total: Int, endAt: Long, now: Long) {
+private fun ChallengeLine(name: String, cur: Int, total: Int, endAt: Long) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(name, color = TextMain, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -370,7 +371,7 @@ private fun ChallengeLine(name: String, cur: Int, total: Int, endAt: Long, now: 
         Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(start = 12.dp)) {
             Metric("$cur", unit = "/$total", size = 16.sp, color = Gold)
             if (endAt > 0) {
-                Text("剩余 " + countdownText(endAt, now), color = TextDim, fontSize = 10.sp)
+                Text("剩余 " + remainingText(endAt), color = TextDim, fontSize = 10.sp)
             }
         }
     }

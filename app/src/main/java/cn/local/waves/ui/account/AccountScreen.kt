@@ -215,18 +215,28 @@ fun AccountScreen(
 
 @Composable
 private fun GenericCard(title: String, en: String, view: GenericView) {
+    val shown = view.stats.filter { it.name !in MINE_HIDDEN_KEYS }.take(12)
     PanelCard(title = title, en = en) {
-        if (view.stats.isEmpty()) {
-            Text("没有可展示的标量字段", color = TextSub)
+        if (shown.isEmpty()) {
+            Text("没有可展示的字段", color = TextSub)
         } else {
-            view.stats.take(12).forEach { StatRow(it.name, it.value) }
-        }
-        if (view.lists.isNotEmpty()) {
-            Text(
-                "未验证结构：" + view.lists.joinToString("、") { "${it.first}(${it.second})" },
-                color = TextDim,
-                fontSize = 10.sp,
-            )
+            shown.forEach { StatRow(MINE_LABELS[it.name] ?: it.name, it.value) }
         }
     }
 }
+
+/** 社区账号里不想展示的身份/设备字段（手机号、IP 归属、设备型号、用户 ID 等）。 */
+private val MINE_HIDDEN_KEYS = setOf(
+    "mobile", "phone", "ipRegion", "userId", "headUrl", "headId",
+    "lastLoginModelType", "lastLoginTime", "gender", "isLoginUser", "isFollow",
+    "isMute", "signature", "signatureReviewStatus", "status", "hiddenFans",
+    "fansNewCount", "goldNum", "collectCount", "likeCount", "commentCount",
+)
+
+private val MINE_LABELS = mapOf(
+    "userName" to "社区昵称",
+    "followCount" to "关注",
+    "fansCount" to "粉丝",
+    "postCount" to "帖子",
+    "registerTime" to "注册时间",
+)

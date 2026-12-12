@@ -43,6 +43,16 @@ class GachaUrlParserTest {
     }
 
     @Test
+    fun `raw bare record id uses fallback uid`() {
+        val params = GachaUrlParser.parse(
+            "abcdef0123456789abcdef0123456789",
+            fallbackPlayerId = "100000001",
+        )!!
+        assertEquals("100000001", params.playerId)
+        assertEquals("abcdef0123456789abcdef0123456789", params.recordId)
+    }
+
+    @Test
     fun `missing record id returns null`() {
         assertNull(GachaUrlParser.parse("player_id=100000001", fallbackPlayerId = "100000001"))
     }

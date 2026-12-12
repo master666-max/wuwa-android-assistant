@@ -310,11 +310,12 @@ private fun MatrixPane(data: MatrixData?) {
                     }
                 }
             }
-            mode.teams.forEach { team ->
+            mode.teams.forEachIndexed { index, team ->
+                val teamNo = mode.teams.take(index).count { it.round == team.round } + 1
                 item {
                     PanelCard(
-                        title = "第 ${team.round} 轮",
-                        en = "ROUND ${team.round}",
+                        title = "第 ${team.round} 轮 · 队伍 $teamNo",
+                        en = "ROUND ${team.round} · TEAM $teamNo",
                         trailing = { Metric("${team.score}", size = 14.sp, color = Accent) },
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {

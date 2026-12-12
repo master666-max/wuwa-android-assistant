@@ -3,6 +3,7 @@ package cn.local.waves.data
 object GachaUrlParser {
 
     private val PARAM_REGEX = Regex("""([A-Za-z_][A-Za-z0-9_]*)=([^&\s"'\]]+)""")
+    private val BARE_RECORD = Regex("""^[A-Za-z0-9]{16,64}$""")
     private const val MARK = "#/record?"
 
     private val BY_FIRST_DIGIT = mapOf(
@@ -40,7 +41,11 @@ object GachaUrlParser {
         val playerId = map["player_id"]?.takeIf { it.isNotBlank() }
             ?: fallbackPlayerId?.takeIf { it.isNotBlank() }
             ?: return null
-        val recordId = map["record_id"]?.takeIf { it.isNotBlank() } ?: return null
+        // UI 允许直接粘贴 32 位 record_id，此时用当前角色 UID 兜底 player_id。
+        val directRecordId = text.takeIf { BARE_RECORD.matches(it) }
+        val recordId = map["record_id"]?.takeIf { it.isNotBlank() }
+            ?: directRecordId
+            ?: return null
 
         return GachaParams(
             playerId = playerId,

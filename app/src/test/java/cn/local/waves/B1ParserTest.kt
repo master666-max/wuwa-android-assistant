@@ -41,7 +41,8 @@ class NewsParserTest {
             """.trimIndent(),
         )
         val item = parseNewsList(json, 0).single()
-        assertEquals("6281", item.id)
+        // 详情要用 postId，不能用活动 id。
+        assertEquals("1577", item.id)
         assertEquals("[风之所向]限时签到活动", item.title)
         assertEquals("https://cdn/a.jpg", item.cover)
         assertTrue(item.time.matches(Regex("""\d{4}-\d{2}-\d{2}""")))
@@ -139,7 +140,8 @@ class JsonRedactorTest {
         assertTrue(redacted.contains("***"))
         assertTrue(!redacted.contains("JWTSECRET"))
         assertTrue(!redacted.contains("BATVALUE"))
-        assertTrue("uid-like roleId keeps tail", redacted.contains("100000001"))
+        assertTrue("roleId keeps only the tail", redacted.contains("0001"))
+        assertTrue("full roleId must not survive", !redacted.contains("100000001"))
     }
 
     @Test

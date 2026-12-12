@@ -1,9 +1,5 @@
 package cn.local.waves.ui.wiki
 
-import android.view.View
-import android.webkit.WebResourceRequest
-import android.webkit.WebView
-import android.webkit.WebViewClient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +46,7 @@ import cn.local.waves.core.WikiCategories
 import cn.local.waves.data.WikiEntryItem
 import cn.local.waves.ui.common.EmptyState
 import cn.local.waves.ui.common.ErrorBanner
+import cn.local.waves.ui.common.HtmlArticle
 import cn.local.waves.ui.common.PanelCard
 import cn.local.waves.ui.common.RefreshAction
 import cn.local.waves.ui.common.Refreshable
@@ -76,7 +72,23 @@ import coil3.compose.AsyncImage
 fun WikiScreen(onBack: () -> Unit, onOpenNode: (String) -> Unit, vm: WikiViewModel = viewModel()) {
     LaunchedEffect(Unit) { if (vm.ui.tree.isEmpty() && vm.ui.error == null) vm.loadTree() }
     val ui = vm.ui
-    val extra = ui.tree.filter { node -> WikiCategories.all.none { it.id == node.id } }
+    // 树顶层的「游戏图鉴/攻略合集」是分组节点，点进去没有条目；展开成叶子目录再展示。
+    val extra = remember(ui.tree) {
+        ui.tree.flatMap { group ->
+            val children = group.raw.optJSONArray("children") ?: return@flatMap emptyList()
+            (0 until children.length()).mapNotNull { index ->
+                val child = children.optJSONObject(index) ?: return@mapNotNull null
+                cn.local.waves.data.WikiNode(
+                    id = child.optString("id"),
+                    name = child.optString("name"),
+                    childCount = child.optJSONArray("children")?.length() ?: 0,
+                    raw = child,
+                )
+            }
+        }.filter { node ->
+            node.id.isNotBlank() && WikiCategories.all.none { it.id == node.id }
+        }.distinctBy { it.id }
+    }
 
     WavesBackdrop {
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
@@ -119,7 +131,7 @@ fun WikiScreen(onBack: () -> Unit, onOpenNode: (String) -> Unit, vm: WikiViewMod
                     if (extra.isNotEmpty()) {
                         item {
                             Text(
-                                "其他目录",
+                                "更多目录",
                                 color = TextDim,
                                 fontSize = 10.sp,
                                 letterSpacing = 1.2.sp,
@@ -324,39 +336,9 @@ fun WikiEntryScreen(entryId: String, onBack: () -> Unit, vm: WikiViewModel = vie
             when {
                 ui.loading && entry == null -> SkeletonList(rows = 4, modifier = Modifier.padding(top = 8.dp))
                 ui.error != null && entry == null -> ErrorBanner(ui.error!!, { vm.loadEntry(entryId) })
-                entry != null -> WikiArticle(entry.html, Modifier.weight(1f).fillMaxWidth())
+                entry != null -> HtmlArticle(entry.html, Modifier.weight(1f).fillMaxWidth())
             }
         }
     }
 }
 
-@Composable
-private fun WikiArticle(html: String, modifier: Modifier = Modifier) {
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx ->
-            WebView(ctx).apply {
-                setBackgroundColor(android.graphics.Color.TRANSPARENT)
-                settings.javaScriptEnabled = false
-                settings.allowFileAccess = false
-                settings.allowContentAccess = false
-                settings.loadsImagesAutomatically = true
-                settings.blockNetworkImage = false
-                isVerticalScrollBarEnabled = false
-                overScrollMode = View.OVER_SCROLL_NEVER
-                webViewClient = object : WebViewClient() {
-                    override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = true
-                }
-            }
-        },
-        update = { web ->
-            web.loadDataWithBaseURL(
-                "https://prod-alicdn-community.kurobbs.com/",
-                html,
-                "text/html",
-                "utf-8",
-                null,
-            )
-        },
-    )
-}

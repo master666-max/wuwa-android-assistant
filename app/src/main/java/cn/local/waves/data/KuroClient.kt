@@ -177,11 +177,13 @@ class KuroClient(private val store: SecureStore) {
             towerName = tower?.optString("name"),
             towerCur = tower?.optInt("cur") ?: 0,
             towerTotal = tower?.optInt("total") ?: 0,
-            towerEndAt = tower?.optLong("expireTimeStamp") ?: 0L,
+            towerEndAt = tower?.optLong("refreshTimeStamp")?.takeIf { it > 0 }
+                ?: tower?.optLong("expireTimeStamp") ?: 0L,
             slashName = slash?.optString("name"),
             slashCur = slash?.optInt("cur") ?: 0,
             slashTotal = slash?.optInt("total") ?: 0,
-            slashEndAt = slash?.optLong("expireTimeStamp") ?: 0L,
+            slashEndAt = slash?.optLong("refreshTimeStamp")?.takeIf { it > 0 }
+                ?: slash?.optLong("expireTimeStamp") ?: 0L,
         )
     }
 
@@ -251,7 +253,12 @@ class KuroClient(private val store: SecureStore) {
             null
         }
         val richer = detail?.takeIf { d -> d.difficulties.any { dif -> dif.areas.any { it.floors.isNotEmpty() } } }
-        return richer ?: index
+        val current = index.difficulties.firstOrNull()?.difficulty
+        val merged = richer ?: index
+        // 详情里含历史难度；把索引标出的当前赛季难度排到第一位，避免默认展示旧数据。
+        return if (current == null) merged else merged.copy(
+            difficulties = merged.difficulties.sortedByDescending { it.difficulty == current },
+        )
     }
 
     suspend fun slash(token: String, role: Role, bat: String): SlashData {
@@ -264,7 +271,12 @@ class KuroClient(private val store: SecureStore) {
             null
         }
         val richer = detail?.takeIf { d -> d.difficulties.any { it.challenges.isNotEmpty() } }
-        return richer ?: index
+        val current = index.difficulties.firstOrNull()?.difficulty
+        val merged = richer ?: index
+        // 同上：海墟详情也包含往期难度，默认切到当前赛季。
+        return if (current == null) merged else merged.copy(
+            difficulties = merged.difficulties.sortedByDescending { it.difficulty == current },
+        )
     }
 
     suspend fun matrix(token: String, role: Role, bat: String): MatrixData {
@@ -324,8 +336,11 @@ class KuroClient(private val store: SecureStore) {
         postObject("/aki/roleBox/akiBox/refreshData", challengeForm(role), token = token, bat = bat)
     }
 
-    suspend fun mine(token: String): GenericView =
-        parseGeneric(postObject("/user/mineV2", emptyMap(), token = token))
+    suspend fun mine(token: String): GenericView {
+        val root = postObject("/user/mineV2", emptyMap(), token = token)
+        // mineV2 的标量都在 data.mine 下，直接 parse 根对象会得到空视图。
+        return parseGeneric(root.optJSONObject("mine") ?: root)
+    }
 
     suspend fun dataReview(token: String): GenericView =
         parseGeneric(asObject(getAny("/encourage/three/getDataReview", token = token)))
@@ -519,7 +534,7 @@ class KuroClient(private val store: SecureStore) {
                 )
             }
         }
-        return TowerData(data.optBoolean("isUnlock", true), data.optLong("seasonEndTime"), difficulties)
+        return TowerData(data.optBoolean("isUnlock", true), relativeMsToEpochSeconds(data.optLong("seasonEndTime")), difficulties)
     }
 
     private fun parseTowerAreas(arr: JSONArray?): List<TowerArea> {
@@ -598,7 +613,20 @@ class KuroClient(private val store: SecureStore) {
                 )
             }
         }
-        return SlashData(data.optBoolean("isUnlock", true), data.optLong("seasonEndTime"), difficulties)
+        return SlashData(data.optBoolean("isUnlock", true), relativeMsToEpochSeconds(data.optLong("seasonEndTime")), difficulties)
+    }
+
+    /** tower/slash 的 seasonEndTime 是「剩余毫秒」；矩阵的 seasonEndTime 是绝对毫秒。 */
+    private fun relativeMsToEpochSeconds(rawMs: Long): Long =
+        if (rawMs > 0) (System.currentTimeMillis() + rawMs) / 1000 else 0L
+
+    private fun matrixEndAt(data: JSONObject): Long {
+        val seasonEnd = data.optLong("seasonEndTime")
+        return when {
+            seasonEnd > 1_000_000_000_000L -> seasonEnd / 1000
+            seasonEnd > 0 -> relativeMsToEpochSeconds(seasonEnd)
+            else -> relativeMsToEpochSeconds(data.optLong("endTime"))
+        }
     }
 
     private fun parseMatrix(data: JSONObject): MatrixData {
@@ -655,7 +683,7 @@ class KuroClient(private val store: SecureStore) {
         }
         return MatrixData(
             unlocked = data.optBoolean("isUnlock", true),
-            endAt = data.optLong("endTime"),
+            endAt = matrixEndAt(data),
             reward = data.optInt("reward"),
             totalReward = data.optInt("totalReward"),
             modes = modes,
@@ -671,8 +699,10 @@ class KuroClient(private val store: SecureStore) {
                 val key = keys.next()
                 val arr = info.optJSONArray(key) ?: continue
                 val challenges = mutableListOf<HologramChallenge>()
+                var areaName: String? = null
                 for (i in 0 until arr.length()) {
                     val c = arr.optJSONObject(i) ?: continue
+                    if (areaName == null) areaName = c.optString("bossName").takeIf { it.isNotBlank() }
                     val roles = mutableListOf<Pair<String, Int>>()
                     val rs = c.optJSONArray("roles")
                     if (rs != null) {
@@ -689,12 +719,15 @@ class KuroClient(private val store: SecureStore) {
                                 ?: c.optString("bossHeadIcon").takeIf { it.isNotBlank() },
                             bossLevel = c.optInt("bossLevel"),
                             difficulty = c.optInt("difficulty"),
-                            passTimeMs = c.optLong("passTime"),
+                            // passTime 是秒，不是毫秒。
+                            passTimeMs = c.optLong("passTime") * 1000,
                             roles = roles,
                         ),
                     )
                 }
-                areas.add(HologramArea(key, challenges))
+                if (challenges.isNotEmpty()) {
+                    areas.add(HologramArea(areaName ?: "全息区域 $key", challenges))
+                }
             }
         }
         return HologramData(

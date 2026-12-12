@@ -70,7 +70,7 @@ class ResourceViewModel : ViewModel() {
                     "month" -> periods.months
                     else -> periods.versions
                 }
-                val target = period ?: list.firstOrNull()?.index
+                val target = period ?: list.lastOrNull()?.index
                 val detail = target?.let { index ->
                     Graph.auth.withBat { bat ->
                         Graph.kuro.resourceDetail(state.session.token, state.current, bat, kind, index)

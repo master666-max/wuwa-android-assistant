@@ -9,6 +9,9 @@ object JsonRedactor {
         "token", "b-at", "bat", "authorization", "password", "passwd",
         "mobile", "phone", "did", "imei", "devcode", "deviceid", "distinct_id",
         "record_id", "recordid", "gee_test_data", "geetest", "stoken",
+        // 账号与社区身份
+        "userid", "username", "nickname", "rolename", "roleid", "playerid",
+        "ipregion", "signature", "email", "openid", "sessionid", "loginid",
     )
 
     fun redactJson(raw: String): String {
@@ -29,7 +32,8 @@ object JsonRedactor {
             val lowered = key.lowercase()
             val sensitive = lowered in SENSITIVE_EXACT || lowered.contains("token") || lowered == "uid"
             if (sensitive) {
-                obj.put(key, maskValue(obj.opt(key), keepTail = if (lowered == "uid") 4 else 0))
+                val keepTail = if (lowered in setOf("uid", "roleid", "userid", "playerid")) 4 else 0
+                obj.put(key, maskValue(obj.opt(key), keepTail))
             } else {
                 when (val value = obj.opt(key)) {
                     is JSONObject -> obj.put(key, redactObject(value))
@@ -60,7 +64,10 @@ object JsonRedactor {
 
     private fun maskQueryPairs(raw: String): String {
         var out = raw
-        listOf("token", "b-at", "did", "mobile", "record_id", "devCode", "stoken").forEach { key ->
+        listOf(
+            "token", "b-at", "did", "mobile", "record_id", "devCode", "stoken",
+            "user_id", "role_id", "player_id", "userName",
+        ).forEach { key ->
             out = out.replace(Regex("""(?i)(\b${Regex.escape(key)}=)[^&\s"]+""")) { match ->
                 match.value.substringBefore("=") + "=***"
             }

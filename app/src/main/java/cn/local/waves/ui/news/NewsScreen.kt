@@ -35,7 +35,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import cn.local.waves.ui.common.ChoiceChip
 import cn.local.waves.ui.common.EmptyState
 import cn.local.waves.ui.common.ErrorBanner
+import cn.local.waves.ui.common.HtmlArticle
 import cn.local.waves.ui.common.PanelCard
+import cn.local.waves.ui.common.wrapArticleDocument
 import cn.local.waves.ui.common.RefreshAction
 import cn.local.waves.ui.common.Refreshable
 import cn.local.waves.ui.common.SkeletonList
@@ -176,44 +178,45 @@ fun NewsDetailScreen(postId: String, onBack: () -> Unit, vm: NewsDetailViewModel
 
                 ui.error != null -> ErrorBanner(ui.error!!, { vm.load(postId) })
 
-                ui.detail != null -> Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 28.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        ui.detail!!.title,
-                        color = TextMain,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                    Text(ui.detail!!.time, color = TextDim, style = MaterialTheme.typography.bodySmall)
-                    if (ui.detail!!.headCodeUrl != null) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height(180.dp)
-                                .clip(CutCornerShape(topEnd = 16.dp))
-                                .background(Tile),
-                        ) {
-                            AsyncImage(
-                                model = ui.detail!!.headCodeUrl,
-                                contentDescription = null,
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop,
-                            )
+                ui.detail != null -> Column(Modifier.fillMaxSize()) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            ui.detail!!.title,
+                            color = TextMain,
+                            style = MaterialTheme.typography.headlineSmall,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(ui.detail!!.time, color = TextDim, style = MaterialTheme.typography.bodySmall)
+                        if (ui.detail!!.headCodeUrl != null) {
                             Box(
-                                Modifier.fillMaxSize().background(
-                                    Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color(0x88000000)),
-                                ),
-                            )
+                                Modifier
+                                    .fillMaxWidth()
+                                    .height(170.dp)
+                                    .clip(CutCornerShape(topEnd = 16.dp))
+                                    .background(Tile),
+                            ) {
+                                AsyncImage(
+                                    model = ui.detail!!.headCodeUrl,
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.Crop,
+                                )
+                                Box(
+                                    Modifier.fillMaxSize().background(
+                                        Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color(0x88000000)),
+                                    ),
+                                )
+                            }
                         }
                     }
-                    PanelCard {
-                        Text(
-                            stripHtml(ui.detail!!.html),
-                            color = TextMain,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
+                    HtmlArticle(
+                        wrapArticleDocument(ui.detail!!.html),
+                        Modifier.weight(1f).fillMaxWidth(),
+                    )
                 }
             }
         }
