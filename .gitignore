@@ -36,3 +36,6 @@ _research/
 # OS
 .DS_Store
 Thumbs.db
+
+# release checksums (local only)
+/*.sha256
