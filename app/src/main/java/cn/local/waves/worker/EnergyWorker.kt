@@ -16,21 +16,21 @@ class EnergyWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
     override suspend fun doWork(): Result {
         val state = Graph.auth.state.value as? AuthState.LoggedIn ?: return Result.success()
-        val threshold = inputData.getInt(KEY_THRESHOLD, 30)
         return try {
             val daily = Graph.auth.withBat { bat ->
                 Graph.kuro.widget(state.session.token, state.current, bat)
             }
             val full = daily.energyCur >= daily.energyTotal
-            if (full || daily.energyCur >= threshold) {
-                Notifier.notify(
-                    applicationContext,
-                    Channels.ENERGY,
-                    NOTIF_ID,
-                    if (full) "体力已满" else "体力充足",
-                    "${daily.energyCur} / ${daily.energyTotal}",
-                )
-            }
+            val remainMin = ((daily.energyFullAt * 1000 - System.currentTimeMillis()) / 60_000)
+                .coerceAtLeast(0)
+            Notifier.notify(
+                applicationContext,
+                Channels.ENERGY,
+                NOTIF_ID,
+                if (full) "体力已回满" else "体力即将回满",
+                "${daily.energyCur} / ${daily.energyTotal}" +
+                    if (!full && remainMin > 0) " · 约 $remainMin 分钟后" else "",
+            )
             Result.success()
         } catch (_: Exception) {
             if (runAttemptCount < 1) Result.retry() else Result.failure()
@@ -39,7 +39,6 @@ class EnergyWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
     companion object {
         const val UNIQUE = "waves_energy"
-        const val KEY_THRESHOLD = "threshold"
         const val NOTIF_ID = 1003
     }
 }

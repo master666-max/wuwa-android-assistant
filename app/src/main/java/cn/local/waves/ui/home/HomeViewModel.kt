@@ -14,8 +14,10 @@ import cn.local.waves.data.DailyInfo
 import cn.local.waves.data.ExploreView
 import cn.local.waves.data.KuroException
 import cn.local.waves.data.SignInitInfo
+import cn.local.waves.worker.Workers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 data class HomeUi(
@@ -116,6 +118,11 @@ class HomeViewModel : ViewModel() {
                     }
                 }.getOrNull()
                 if (!isCurrentRole(roleId)) return@launch
+                // 体力提醒按「预计回满 - 提前分钟」重新排期；开关关闭时这里只会取消。
+                runCatching {
+                    val settings = Graph.settings.settings.first()
+                    Workers.scheduleEnergy(Graph.appContext, settings, daily.energyFullAt * 1000)
+                }
                 ui = HomeUi(
                     loading = false,
                     daily = daily,

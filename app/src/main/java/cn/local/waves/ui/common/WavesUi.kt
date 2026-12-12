@@ -365,6 +365,13 @@ fun GhostButton(
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = if (enabled) Accent else TextDim, style = MaterialTheme.typography.titleSmall)
+        Text(
+            text,
+            color = if (enabled) Accent else TextDim,
+            style = MaterialTheme.typography.titleSmall,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
     }
 }

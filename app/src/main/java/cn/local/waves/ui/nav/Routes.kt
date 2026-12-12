@@ -31,6 +31,7 @@ object Routes {
     const val RANK = "rank"
     const val ARG_BOARD = "board"
     const val RANK_BOARD = "rank/board/{$ARG_BOARD}"
+    const val RANK_ONE = "rank/one"
     const val RANK_AUTH = "rank/auth"
 
     fun characterDetail(charId: String): String = "characters/$charId"
@@ -62,6 +63,7 @@ object Routes {
         ECHO_SCORE,
         RANK,
         RANK_BOARD,
+        RANK_ONE,
         RANK_AUTH,
     )
 

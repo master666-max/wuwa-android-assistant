@@ -19,6 +19,7 @@ import cn.local.waves.ui.gacha.GachaTab
 import cn.local.waves.ui.home.HomeScreen
 import cn.local.waves.ui.news.NewsDetailScreen
 import cn.local.waves.ui.news.NewsScreen
+import cn.local.waves.ui.rank.OneCharScreen
 import cn.local.waves.ui.rank.RankAuthScreen
 import cn.local.waves.ui.rank.RankBoardScreen
 import cn.local.waves.ui.rank.RankHubScreen
@@ -186,7 +187,7 @@ fun WavesNavHost(
                 RankHubScreen(
                     onBack = { navController.popBackStack() },
                     onOpenBoard = { board ->
-                        if (board == "one") navController.navigate(Routes.RANK) else navController.navigate(Routes.rankBoard(board))
+                        navController.navigate(if (board == "one") Routes.RANK_ONE else Routes.rankBoard(board))
                     },
                     onOpenAuth = { navController.navigate(Routes.RANK_AUTH) },
                 )
@@ -199,6 +200,9 @@ fun WavesNavHost(
                     boardId = entry.arguments?.getString(Routes.ARG_BOARD).orEmpty(),
                     onBack = { navController.popBackStack() },
                 )
+            }
+            composable(Routes.RANK_ONE) {
+                OneCharScreen(onBack = { navController.popBackStack() })
             }
             composable(Routes.RANK_AUTH) {
                 RankAuthScreen(onBack = { navController.popBackStack() })

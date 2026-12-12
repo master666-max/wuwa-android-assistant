@@ -6,7 +6,6 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import androidx.work.workDataOf
 import cn.local.waves.data.Settings
 import java.time.Duration
 import java.time.LocalTime
@@ -49,19 +48,29 @@ object Workers {
             wm.cancelUniqueWork(SeasonWorker.UNIQUE)
         }
 
-        if (!settings.bgEnergy) wm.cancelUniqueWork(EnergyWorker.UNIQUE)
+        if (!settings.bgEnergy) {
+            wm.cancelUniqueWork(EnergyWorker.UNIQUE)
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().remove(KEY_ENERGY_FULL_AT).apply()
+        }
     }
 
-    /** 体力回满提醒：按 energyFullAt 排一次性；energyFullAt 已过则不排。 */
+    /** 体力回满提醒：按 energyFullAt 排一次性；同一个回满时刻只排一次，避免反复进首页重复提醒。 */
     fun scheduleEnergy(context: Context, settings: Settings, energyFullAtMs: Long) {
         val wm = WorkManager.getInstance(context)
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (!settings.bgEnergy || energyFullAtMs <= System.currentTimeMillis()) {
             wm.cancelUniqueWork(EnergyWorker.UNIQUE)
+            prefs.edit().remove(KEY_ENERGY_FULL_AT).apply()
             return
         }
-        val delay = energyFullAtMs - System.currentTimeMillis()
+        if (prefs.getLong(KEY_ENERGY_FULL_AT, 0L) == energyFullAtMs) return
+        prefs.edit().putLong(KEY_ENERGY_FULL_AT, energyFullAtMs).apply()
+
+        // 「回满前 N 分钟」提醒：在回满时刻提前 energyThresholdMin 触发。
+        val leadMs = settings.energyThresholdMin.coerceAtLeast(0) * 60_000L
+        val delay = (energyFullAtMs - leadMs - System.currentTimeMillis()).coerceAtLeast(0)
         OneTimeWorkRequestBuilder<EnergyWorker>()
-            .setInputData(workDataOf(EnergyWorker.KEY_THRESHOLD to settings.energyThresholdMin))
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
             .build()
             .let { wm.enqueueUniqueWork(EnergyWorker.UNIQUE, ExistingWorkPolicy.REPLACE, it) }
@@ -70,6 +79,9 @@ object Workers {
     fun cancelAll(context: Context) {
         WorkManager.getInstance(context).cancelAllWork()
     }
+
+    private const val PREFS = "waves_workers"
+    private const val KEY_ENERGY_FULL_AT = "energy_full_at"
 
     /** 下一次 08:05（Asia/Shanghai）距 [nowMs] 的毫秒数。纯函数，供单测。 */
     fun nextSignInDelayMillis(nowMs: Long): Long {

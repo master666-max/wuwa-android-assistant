@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,6 +78,7 @@ fun GachaTab(uid: String, vm: GachaViewModel = viewModel()) {
     val gachaContext = androidx.compose.ui.platform.LocalContext.current
     val capture = cn.local.waves.ui.common.rememberCapture()
     val shareScope = rememberCoroutineScope()
+    val keyboard = LocalSoftwareKeyboardController.current
 
     WavesBackdrop {
         LazyColumn(
@@ -126,7 +128,10 @@ fun GachaTab(uid: String, vm: GachaViewModel = viewModel()) {
                     )
                     WavesButton(
                         text = if (ui.loading) "抓取中…" else "抓取 13 个卡池",
-                        onClick = { vm.import(raw, uid) },
+                        onClick = {
+                            keyboard?.hide()
+                            vm.import(raw, uid)
+                        },
                         enabled = !ui.loading && raw.isNotBlank(),
                         modifier = Modifier.fillMaxWidth(),
                     )
