@@ -25,7 +25,7 @@ class KuroClient(private val store: SecureStore) {
         val policy = CACHE_POLICIES[path] ?: return null
         val uid = form["roleId"]?.takeIf { it.isNotBlank() } ?: "_"
         val endpoint = path.substringAfterLast("/")
-        val discriminator = listOf("id", "catalogueId", "postId", "entryId", "eventType", "period", "otherUserId")
+        val discriminator = listOf("id", "catalogueId", "postId", "entryId", "eventType", "period", "otherUserId", "content")
             .firstNotNullOfOrNull { form[it] }
         val sub = if (discriminator == null) endpoint else "$endpoint|$discriminator"
         return CacheSpec(policy.first, uid, sub, policy.second)
@@ -430,15 +430,21 @@ class KuroClient(private val store: SecureStore) {
         ),
     )
 
-    suspend fun batchRoleCost(token: String, role: Role, bat: String, content: JSONArray): List<RoleCostView> =
-        parseBatchRoleCost(
-            postObject(
-                "/aki/calculator/batchRoleCost",
-                mapOf("serverId" to role.serverId, "roleId" to role.roleId, "content" to content.toString()),
-                token = token,
-                bat = bat,
-            ),
-        )
+    suspend fun batchRoleCost(
+        token: String,
+        role: Role,
+        bat: String,
+        content: JSONArray,
+        force: Boolean = false,
+    ): List<RoleCostView> = parseBatchRoleCost(
+        postObject(
+            "/aki/calculator/batchRoleCost",
+            mapOf("serverId" to role.serverId, "roleId" to role.roleId, "content" to content.toString()),
+            token = token,
+            bat = bat,
+            force = force,
+        ),
+    )
 
     suspend fun calculatorRefresh(token: String, role: Role, bat: String) {
         postObject(
