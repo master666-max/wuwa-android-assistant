@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11",
+  "files": [
+    "echo_sub_props.json",
+    "echo_main_props.json",
+    "echo_suit_weights.json",
+    "echo_ascension.json"
+  ],
+  "provenance": "node tools/gen_assets.mjs 生成；数值为可调种子口径，非官方权威。"
+}

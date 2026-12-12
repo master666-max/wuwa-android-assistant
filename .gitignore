@@ -1,0 +1,38 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+.kotlin/
+captures/
+.cxx/
+.externalNativeBuild/
+.idea/
+*.iml
+local.properties
+
+# Signing material and packaged artifacts (never publish)
+keystore/
+*.jks
+*.keystore
+*.p12
+/*.apk
+/*.aab
+/*.idsig
+
+# Local captures / logs / databases (contain account data)
+/*.png
+/*.jpg
+/*.jpeg
+/*.log
+/ui*.xml
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Local research scratch (third-party sources, personal screenshots)
+_research/
+
+# OS
+.DS_Store
+Thumbs.db

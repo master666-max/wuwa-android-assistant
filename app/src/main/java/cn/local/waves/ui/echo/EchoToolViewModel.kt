@@ -1,0 +1,148 @@
+package cn.local.waves.ui.echo
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import cn.local.waves.core.Graph
+import cn.local.waves.data.AuthState
+import cn.local.waves.data.KuroException
+import cn.local.waves.engine.Echo
+import cn.local.waves.engine.EchoOptimizer
+import cn.local.waves.engine.EchoScorer
+import cn.local.waves.engine.EchoScore
+import cn.local.waves.engine.SonataCombo
+import cn.local.waves.engine.SubStat
+import cn.local.waves.engine.WeightProfile
+import cn.local.waves.engine.WeightTable
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+
+data class EchoUi(
+    val loading: Boolean = false,
+    val message: String? = null,
+    val error: String? = null,
+    val echoes: List<Echo> = emptyList(),
+    val scored: List<EchoScore> = emptyList(),
+    val combos: List<SonataCombo> = emptyList(),
+    val profileId: String = "",
+    val profiles: List<WeightProfile> = emptyList(),
+    val roleName: String? = null,
+    val roleIcon: String? = null,
+    /** 当前画像的词条权重（已按权重降序），用于展开口径。 */
+    val weightRows: List<Pair<String, Double>> = emptyList(),
+)
+
+class EchoToolViewModel : ViewModel() {
+
+    private val store = Graph.weights
+    private var table: WeightTable = WeightTable(emptyMap(), emptyList())
+
+    var ui by mutableStateOf(EchoUi())
+        private set
+
+    init {
+        reloadTable()
+    }
+
+    private fun reloadTable() {
+        table = store.load()
+        val profile = ui.profileId.ifBlank { table.profiles.firstOrNull()?.id ?: "" }
+        ui = ui.copy(profiles = table.profiles, profileId = profile)
+        recompute()
+    }
+
+    private fun currentProfile(): WeightProfile? =
+        table.profiles.firstOrNull { it.id == ui.profileId } ?: table.profiles.firstOrNull()
+
+    fun selectProfile(id: String) {
+        ui = ui.copy(profileId = id)
+        recompute()
+    }
+
+    /** 从角色详情导入该共鸣者佩戴的声骸（需登录）。 */
+    fun importFrom(charId: String) {
+        val state = Graph.auth.state.value as? AuthState.LoggedIn ?: run {
+            ui = ui.copy(error = "未登录，无法导入")
+            return
+        }
+        viewModelScope.launch {
+            ui = ui.copy(loading = true, error = null)
+            try {
+                val detail = Graph.auth.withBat { bat ->
+                    Graph.kuro.roleDetail(state.session.token, state.current, bat, charId)
+                }
+                val imported = detail.echoes.filterNotNull().map { EchoScorer.fromSlot(it) }
+                if (imported.isEmpty()) {
+                    ui = ui.copy(loading = false, message = "该共鸣者没有可解析的声骸")
+                } else {
+                    ui = ui.copy(
+                        loading = false,
+                        echoes = ui.echoes + imported,
+                        message = "已导入 ${imported.size} 枚",
+                        roleName = detail.name,
+                        roleIcon = detail.icon,
+                    )
+                    recompute()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: KuroException) {
+                if (e.tokenExpired) Graph.auth.logout() else ui = ui.copy(loading = false, error = e.message)
+            } catch (e: Exception) {
+                ui = ui.copy(loading = false, error = e.message ?: "导入失败")
+            }
+        }
+    }
+
+    fun addEcho(echo: Echo) {
+        ui = ui.copy(echoes = ui.echoes + echo, message = null)
+        recompute()
+    }
+
+    fun removeAt(index: Int) {
+        if (index !in ui.echoes.indices) return
+        ui = ui.copy(echoes = ui.echoes.toMutableList().also { it.removeAt(index) })
+        recompute()
+    }
+
+    fun clearAll() {
+        ui = ui.copy(
+            echoes = emptyList(),
+            scored = emptyList(),
+            combos = emptyList(),
+            roleName = null,
+            roleIcon = null,
+        )
+    }
+
+    fun setPerRoll(stat: SubStat, value: Double?) {
+        store.setPerRoll(stat, value)
+        reloadTable()
+    }
+
+    fun setProfileWeights(profileId: String, weights: Map<SubStat, Double>) {
+        store.setProfileWeights(profileId, weights)
+        reloadTable()
+    }
+
+    fun resetOverrides() {
+        store.resetAll()
+        reloadTable()
+    }
+
+    private fun recompute() {
+        val profile = currentProfile() ?: run {
+            ui = ui.copy(scored = emptyList(), combos = emptyList())
+            return
+        }
+        val scored = ui.echoes.map { EchoScorer.score(it, profile, table) }.sortedByDescending { it.total }
+        val combos = EchoOptimizer.bestCombos(scored)
+        val weightRows = profile.weights.entries
+            .filter { it.value > 0 }
+            .sortedByDescending { it.value }
+            .map { (stat, weight) -> (table.meta(stat)?.cnName ?: stat.key) to weight }
+        ui = ui.copy(scored = scored, combos = combos, weightRows = weightRows)
+    }
+}

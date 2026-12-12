@@ -1,0 +1,69 @@
+{
+  "_comment": "评分画像（权重表）种子。",
+  "version": 1,
+  "mainBonus": 10,
+  "profiles": [
+    {
+      "id": "general_crit",
+      "name": "通用·双爆输出",
+      "preferredMain": [
+        "atkPct",
+        "critRate",
+        "critDmg",
+        "basicDmg",
+        "heavyDmg",
+        "introDmg",
+        "fixedDmg",
+        "elemDmg"
+      ],
+      "weights": {
+        "critRate": 2,
+        "critDmg": 1.4,
+        "atkPct": 1,
+        "energyRegen": 0.9,
+        "basicDmg": 0.8,
+        "heavyDmg": 0.8,
+        "introDmg": 0.8,
+        "resoSkiDmg": 0.8,
+        "liberDmg": 0.8,
+        "fixedDmg": 0.9,
+        "elemDmg": 0.9,
+        "atkFlat": 0.4,
+        "hpPct": 0.3,
+        "defPct": 0.2,
+        "hpFlat": 0,
+        "defFlat": 0
+      }
+    },
+    {
+      "id": "general_flat",
+      "name": "通用·泛用过渡",
+      "preferredMain": [
+        "atkPct",
+        "critRate",
+        "critDmg",
+        "energyRegen",
+        "fixedDmg",
+        "elemDmg"
+      ],
+      "weights": {
+        "critRate": 1.5,
+        "critDmg": 1.2,
+        "atkPct": 1,
+        "energyRegen": 1,
+        "atkFlat": 0.6,
+        "hpPct": 0.6,
+        "defPct": 0.4,
+        "basicDmg": 0.6,
+        "heavyDmg": 0.6,
+        "introDmg": 0.6,
+        "resoSkiDmg": 0.6,
+        "liberDmg": 0.6,
+        "fixedDmg": 0.6,
+        "elemDmg": 0.6,
+        "hpFlat": 0.1,
+        "defFlat": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_comment": "每个 cost 可选主词条集合。",
+  "version": 1,
+  "byCost": {
+    "1": [
+      "hpFlat",
+      "defFlat",
+      "atkFlat"
+    ],
+    "3": [
+      "hpPct",
+      "defPct",
+      "atkPct",
+      "critRate",
+      "energyRegen",
+      "basicDmg",
+      "heavyDmg",
+      "resoSkiDmg",
+      "liberDmg",
+      "elemDmg"
+    ],
+    "4": [
+      "hpPct",
+      "defPct",
+      "atkPct",
+      "critRate",
+      "critDmg",
+      "basicDmg",
+      "heavyDmg",
+      "introDmg",
+      "fixedDmg"
+    ]
+  }
+}

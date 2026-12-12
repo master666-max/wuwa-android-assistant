@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>人机验证</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B0F14; color: #E6EBF3; font-family: sans-serif; }
+    .wrap { padding: 20px 16px; }
+    .tip { font-size: 14px; color: #8B97A8; margin-bottom: 16px; line-height: 1.5; }
+    #geetest { min-height: 44px; }
+    .status { margin-top: 16px; font-size: 13px; color: #E8C06A; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tip">请完成下方极验验证。验证通过后会自动继续发送短信验证码。</div>
+    <div id="geetest"></div>
+    <div class="status" id="status">正在加载验证…</div>
+  </div>
+
+  <script src="https://static.geetest.com/v4/gt4.js"></script>
+  <script>
+    var CAPTCHA_ID = "3f7e2d848ce0cb7e7d019d621e556ce2";
+    var done = false;
+
+    function report(json) {
+      if (done) return;
+      done = true;
+      document.getElementById("status").innerText = "验证完成，正在发送…";
+      try { window.WaveCaptcha.onSuccess(json); } catch (e) {}
+    }
+    function fail(msg) {
+      document.getElementById("status").innerText = "验证失败：" + msg + "（可返回重试）";
+      try { window.WaveCaptcha.onFail(String(msg)); } catch (e) {}
+    }
+
+    if (typeof initGeetest4 === "undefined") {
+      fail("极验脚本未加载，请检查网络");
+    } else {
+      initGeetest4({ captchaId: CAPTCHA_ID, product: "float" }, function (captcha) {
+        captcha
+          .onReady(function () { captcha.showCaptcha(); })
+          .onSuccess(function () {
+            var r = captcha.getValidate();
+            if (!r) { fail("无验证结果"); return; }
+            report(JSON.stringify({
+              lot_number: r.lot_number,
+              captcha_output: r.captcha_output,
+              pass_token: r.pass_token,
+              gen_time: r.gen_time,
+              captcha_id: CAPTCHA_ID
+            }));
+          })
+          .onFail(function (result) { fail(result && result.fail_status ? (result.fail_status.new_style || "fail") : "fail"); })
+          .onError(function (err) { fail(err ? (err.error_code || "error") : "error"); });
+        captcha.appendTo("#geetest");
+      });
+    }
+  </script>
+</body>
+</html>

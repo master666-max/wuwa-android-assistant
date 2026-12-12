@@ -1,0 +1,151 @@
+{
+  "_comment": "声骸副词条标定表（种子值，可覆盖）。",
+  "version": 1,
+  "stats": {
+    "atkPct": {
+      "name": "攻击加成",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "攻击加成",
+        "攻击百分比"
+      ]
+    },
+    "hpPct": {
+      "name": "生命加成",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "生命加成",
+        "生命百分比"
+      ]
+    },
+    "defPct": {
+      "name": "防御加成",
+      "perRoll": 11.4,
+      "percent": true,
+      "aliases": [
+        "防御加成",
+        "防御百分比"
+      ]
+    },
+    "atkFlat": {
+      "name": "攻击",
+      "perRoll": 40,
+      "percent": false,
+      "aliases": [
+        "小攻击",
+        "攻击"
+      ]
+    },
+    "hpFlat": {
+      "name": "生命",
+      "perRoll": 395,
+      "percent": false,
+      "aliases": [
+        "小生命",
+        "生命"
+      ]
+    },
+    "defFlat": {
+      "name": "防御",
+      "perRoll": 40,
+      "percent": false,
+      "aliases": [
+        "小防御",
+        "防御"
+      ]
+    },
+    "critRate": {
+      "name": "暴击率",
+      "perRoll": 8.4,
+      "percent": true,
+      "aliases": [
+        "暴击率",
+        "暴击"
+      ]
+    },
+    "critDmg": {
+      "name": "暴击伤害",
+      "perRoll": 16.8,
+      "percent": true,
+      "aliases": [
+        "暴击伤害",
+        "爆伤"
+      ]
+    },
+    "energyRegen": {
+      "name": "共鸣效率",
+      "perRoll": 9.6,
+      "percent": true,
+      "aliases": [
+        "共鸣效率",
+        "充能效率"
+      ]
+    },
+    "basicDmg": {
+      "name": "普攻伤害",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "普攻伤害",
+        "普通攻击伤害"
+      ]
+    },
+    "heavyDmg": {
+      "name": "重击伤害",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "重击伤害"
+      ]
+    },
+    "introDmg": {
+      "name": "谐度伤害",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "谐度伤害",
+        "谐奏伤害"
+      ]
+    },
+    "resoSkiDmg": {
+      "name": "共鸣技能伤害",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "共鸣技能伤害"
+      ]
+    },
+    "liberDmg": {
+      "name": "共鸣解放伤害",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "共鸣解放伤害"
+      ]
+    },
+    "fixedDmg": {
+      "name": "固定伤害",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "固定伤害"
+      ]
+    },
+    "elemDmg": {
+      "name": "属性伤害加成",
+      "perRoll": 9,
+      "percent": true,
+      "aliases": [
+        "属性伤害加成",
+        "气动伤害加成",
+        "热熔伤害加成",
+        "导电伤害加成",
+        "衍射伤害加成",
+        "湮灭伤害加成",
+        "冷凝伤害加成"
+      ]
+    }
+  }
+}
