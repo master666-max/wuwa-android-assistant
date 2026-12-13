@@ -35,6 +35,7 @@ data class EchoUi(
     val weightRows: List<Pair<String, Double>> = emptyList(),
     /** 当前画像的数据来源（角色专属时有值）。 */
     val profileSource: String? = null,
+    val remoteBusy: Boolean = false,
 )
 
 class EchoToolViewModel : ViewModel() {
@@ -85,6 +86,19 @@ class EchoToolViewModel : ViewModel() {
                 if (imported.isEmpty()) {
                     ui = ui.copy(loading = false, message = "该共鸣者没有可解析的声骸")
                 } else {
+                    // 未内置或缓存过期的角色，导入时直接从 XWUID 资源库拉 calc.json。
+                    var remoteNote = ""
+                    if (Graph.roleWeights.needsRemote(charId)) {
+                        val ok = Graph.roleWeights.ensureRemote(charId, Graph.roleWeightApi)
+                        remoteNote = when {
+                            ok && Graph.roleWeights.templateFor(charId)?.origin == "remote" ->
+                                " · 已同步上游权重"
+                            !ok && Graph.roleWeights.templateFor(charId) == null ->
+                                "（专属权重拉取失败，使用通用画像）"
+                            !ok -> " · 上游更新失败，使用缓存权重"
+                            else -> ""
+                        }
+                    }
                     val roleProfile = Graph.roleWeights.profileFor(charId)
                     val switched = ui.roleId != null && ui.roleId != charId
                     // 已有角色数据时整组替换，避免把两个角色的声骸混在同一套权重下评分。
@@ -97,7 +111,7 @@ class EchoToolViewModel : ViewModel() {
                             "已导入 ${imported.size} 枚 · 使用「${roleProfile.name}」权重"
                         } else {
                             "已导入 ${imported.size} 枚（该角色暂无专属权重，使用通用画像）"
-                        },
+                        } + remoteNote,
                         roleId = charId,
                         roleName = detail.name,
                         roleIcon = detail.icon,
@@ -136,6 +150,21 @@ class EchoToolViewModel : ViewModel() {
             roleIcon = null,
         )
         recompute()
+    }
+
+    /** 手动从上游刷新当前角色权重（内置角色也会覆盖为远程版本）。 */
+    fun refreshRoleWeights() {
+        val roleId = ui.roleId ?: return
+        if (ui.remoteBusy) return
+        viewModelScope.launch {
+            ui = ui.copy(remoteBusy = true, message = null)
+            val ok = Graph.roleWeights.ensureRemote(roleId, Graph.roleWeightApi, force = true)
+            ui = ui.copy(
+                remoteBusy = false,
+                message = if (ok) "已从上游更新「${ui.roleName ?: roleId}」权重" else "上游权重更新失败，继续使用当前权重",
+            )
+            recompute()
+        }
     }
 
     fun setPerRoll(stat: SubStat, value: Double?) {

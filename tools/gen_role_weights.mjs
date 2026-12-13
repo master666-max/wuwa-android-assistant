@@ -69,9 +69,9 @@ for (const [roleId, modes] of Object.entries(snapshot.templates || {})) {
   const skillWeight = mode.skill_weight || [];
   const weights = {};
   for (const [cn, key] of Object.entries(STAT)) weights[key] = round(num(sub[cn]));
-  for (const [cn, [key, index]] of Object.entries(SKILL)) {
-    const specific = num(sub[cn]);
-    weights[key] = round(specific || base * num(skillWeight[index]));
+  for (const [, [key, index]] of Object.entries(SKILL)) {
+    // 与快照项目一致：技能伤害权重 = 技能伤害加成 × skill_weight[index]。
+    weights[key] = round(base * num(skillWeight[index]));
   }
   weights.introDmg = 0; // 快照无变奏权重
   weights.fixedDmg = 0;

@@ -2174,10 +2174,10 @@
         "critRate": 1.4,
         "critDmg": 0.7,
         "energyRegen": 0.3,
-        "basicDmg": 1.2,
+        "basicDmg": 0.72,
         "heavyDmg": 0,
-        "resoSkiDmg": 1.2,
-        "liberDmg": 1.2,
+        "resoSkiDmg": 0.24,
+        "liberDmg": 0.48,
         "introDmg": 0,
         "fixedDmg": 0,
         "elemDmg": 0

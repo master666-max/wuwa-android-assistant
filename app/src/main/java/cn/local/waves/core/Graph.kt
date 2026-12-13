@@ -7,6 +7,7 @@ import cn.local.waves.data.GachaApi
 import cn.local.waves.data.GachaStore
 import cn.local.waves.data.KuroClient
 import cn.local.waves.data.RawStore
+import cn.local.waves.data.RoleWeightApi
 import cn.local.waves.data.ScoreEchoApi
 import cn.local.waves.data.SecureStore
 import cn.local.waves.data.SettingsStore
@@ -34,6 +35,8 @@ object Graph {
     lateinit var weights: WeightStore
         private set
     lateinit var roleWeights: RoleWeightStore
+        private set
+    lateinit var roleWeightApi: RoleWeightApi
         private set
     lateinit var waves: WavesApi
         private set
@@ -67,6 +70,7 @@ object Graph {
         raw = RawStore(cache)
         weights = WeightStore(appContext)
         roleWeights = RoleWeightStore(appContext)
+        roleWeightApi = RoleWeightApi()
         waves = WavesApi(raw)
         scoreEcho = ScoreEchoApi(raw)
         kuro.rawSink = raw

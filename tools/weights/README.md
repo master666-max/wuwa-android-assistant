@@ -10,3 +10,7 @@ commit `ce8fcc11c1c94e9360e1072e2e5594b55b4ceb56`（2026-11-12）。
 - 本项目用 `tools/gen_role_weights.mjs` 转成 `app/src/main/assets/game/echo_role_weights.json`
 
 更新方式：替换 `xwuid.json` 后执行 `node tools/gen_role_weights.mjs`。
+
+App 运行时也会对未内置的角色直接请求
+`XutheringWavesUID-Resources/-/git/raw/main/XutheringWavesUID/resource/map/character/<roleId>/calc.json`
+并在端上转换缓存，因此新角色不必等 APK 发版；内置快照作为离线兜底。

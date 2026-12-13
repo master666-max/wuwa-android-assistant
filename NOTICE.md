@@ -35,6 +35,7 @@
    - https://github.com/2-07665/ww-echo-policy-calculator
    - 上游资源：https://cnb.cool/loping151/XutheringWavesUID-Resources
    - 许可证：`tools/weights/LICENSE-XWUID`
+   - 运行时：App 会对未内置的角色按 roleId 请求该资源库的 `calc.json`（只发角色 ID，不带账号数据），端上转换后缓存 7 天；权重页可手动刷新
 
 ## 第三方库与资源
 

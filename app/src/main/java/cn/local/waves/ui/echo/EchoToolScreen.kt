@@ -492,6 +492,14 @@ private fun WeightCard(vm: EchoToolViewModel, ui: EchoUi) {
             GhostButton(if (show) "收起权重" else "展开权重", { show = !show }, Modifier.weight(1f))
             GhostButton("恢复默认", { vm.resetOverrides() }, Modifier.weight(1f))
         }
+        if (ui.roleId != null) {
+            GhostButton(
+                text = if (ui.remoteBusy) "同步中…" else "从上游更新角色权重",
+                onClick = vm::refreshRoleWeights,
+                enabled = !ui.remoteBusy && !ui.loading,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         if (show) {
             val maxWeight = ui.weightRows.maxOfOrNull { it.second } ?: 1.0
             ui.weightRows.forEach { (name, weight) ->
