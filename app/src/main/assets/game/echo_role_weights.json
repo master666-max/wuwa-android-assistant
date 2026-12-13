@@ -1,0 +1,2512 @@
+{
+  "_comment": "角色专属声骸权重：由 XWUID 权重快照转换，数据 GPL-3.0；见 tools/weights/LICENSE-XWUID。",
+  "version": 1,
+  "source": {
+    "resourceRepository": "https://cnb.cool/loping151/XutheringWavesUID-Resources",
+    "resourceCommit": "ce8fcc11c1c94e9360e1072e2e5594b55b4ceb56",
+    "resourcePath": "XutheringWavesUID/resource/map/character"
+  },
+  "roles": {
+    "1102": {
+      "name": "散华-主/副c",
+      "roleName": "散华",
+      "label": "主/副c",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.175,
+        "basicDmg": 0,
+        "heavyDmg": 0.2002,
+        "resoSkiDmg": 0.495,
+        "liberDmg": 0.5005,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1103": {
+      "name": "白芷-通用",
+      "roleName": "白芷",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0.01,
+        "hpPct": 1.2,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "energyRegen": 1.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "hpPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "hpFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1104": {
+      "name": "凌阳-通用",
+      "roleName": "凌阳",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.5,
+        "basicDmg": 0.385,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.605,
+        "liberDmg": 0.22,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "B",
+        "basicDmg": "A",
+        "resoSkiDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1105": {
+      "name": "折枝-通用",
+      "roleName": "折枝",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.55,
+        "heavyDmg": 0.22,
+        "resoSkiDmg": 0.22,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "heavyDmg": "B",
+        "resoSkiDmg": "B",
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1106": {
+      "name": "釉瑚-通用",
+      "roleName": "釉瑚",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.55,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "A",
+        "energyRegen": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1107": {
+      "name": "珂莱塔-通用",
+      "roleName": "珂莱塔",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.91,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1108": {
+      "name": "绯雪-通用",
+      "roleName": "绯雪",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 1.7,
+        "critDmg": 1,
+        "energyRegen": 0.25,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.0968,
+        "liberDmg": 1.0527,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "energyRegen": "B",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "liberDmg": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1109": {
+      "name": "洛瑟菈-霜渐",
+      "roleName": "洛瑟菈",
+      "label": "霜渐",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.2,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0,
+        "basicDmg": 0.9,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "basicDmg": "S",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1110": {
+      "name": "穗穗-通用",
+      "roleName": "穗穗",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0.01,
+        "hpPct": 1.2,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 0.1,
+        "critDmg": 0.33,
+        "energyRegen": 1,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.12,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "hpPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "critDmg": "A",
+        "elemDmg": "A",
+        "hpFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1202": {
+      "name": "炽霞-通用",
+      "roleName": "炽霞",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.5,
+        "basicDmg": 0.165,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.55,
+        "liberDmg": 0.44,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1203": {
+      "name": "安可-通用",
+      "roleName": "安可",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.12,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.66,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.275,
+        "liberDmg": 0.22,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "B",
+        "liberDmg": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1204": {
+      "name": "莫特斐-通用",
+      "roleName": "莫特斐",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.5,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.33,
+        "liberDmg": 0.605,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "liberDmg": "A",
+        "energyRegen": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1205": {
+      "name": "长离-主/副c",
+      "roleName": "长离",
+      "label": "主/副c",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.66,
+        "liberDmg": 0.44,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1206": {
+      "name": "布兰特-通用",
+      "roleName": "布兰特",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.044,
+        "atkPct": 0.44,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.8,
+        "basicDmg": 0.66,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.165,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "basicDmg": "A",
+        "atkFlat": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "elemDmg": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1207": {
+      "name": "露帕-通用",
+      "roleName": "露帕",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.231,
+        "liberDmg": 0.737,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1208": {
+      "name": "嘉贝莉娜-通用",
+      "roleName": "嘉贝莉娜",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0.418,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "B",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1209": {
+      "name": "莫宁-通用",
+      "roleName": "莫宁",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0.1,
+        "defPct": 1.25,
+        "critRate": 0.1,
+        "critDmg": 0.3,
+        "energyRegen": 1.3,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.44,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "defPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "critRate": "B",
+        "critDmg": "A",
+        "elemDmg": "A",
+        "liberDmg": "A",
+        "defFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1210": {
+      "name": "爱弥斯-通用",
+      "roleName": "爱弥斯",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.12,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.77,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1211": {
+      "name": "达妮娅-通用",
+      "roleName": "达妮娅",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.2,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.85,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1212": {
+      "name": "景燃-通用",
+      "roleName": "景燃",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.05,
+        "atkPct": 0.35,
+        "hpFlat": 0.0065,
+        "hpPct": 1,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0.96,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "hpPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "atkFlat": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "hpFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1301": {
+      "name": "卡卡罗-通用",
+      "roleName": "卡卡罗",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.187,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.242,
+        "liberDmg": 0.715,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "basicDmg": "B",
+        "resoSkiDmg": "B",
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1302": {
+      "name": "吟霖-通用",
+      "roleName": "吟霖",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.4,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.66,
+        "liberDmg": 0.33,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "liberDmg": "B",
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1303": {
+      "name": "渊武-通用",
+      "roleName": "渊武",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0.1,
+        "defPct": 0.8,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.495,
+        "liberDmg": 0.495,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "defPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "defFlat": "A",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1304": {
+      "name": "今汐-通用",
+      "roleName": "今汐",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.25,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.715,
+        "liberDmg": 0.33,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "B",
+        "resoSkiDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1305": {
+      "name": "相里要-通用",
+      "roleName": "相里要",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.165,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.22,
+        "liberDmg": 0.715,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "basicDmg": "B",
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1306": {
+      "name": "奥古斯塔-通用",
+      "roleName": "奥古斯塔",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0.832,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1307": {
+      "name": "卜灵-小维版",
+      "roleName": "卜灵",
+      "label": "小维版",
+      "weights": {
+        "atkFlat": 0.15,
+        "atkPct": 1.2,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "energyRegen": 1.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "atkFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1308": {
+      "name": "丽贝卡-通用",
+      "roleName": "丽贝卡",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.2,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.25,
+        "basicDmg": 0.9,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1309": {
+      "name": "雷主-通用",
+      "roleName": "雷主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.144,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.66,
+        "liberDmg": 0.396,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1310": {
+      "name": "雷主-通用",
+      "roleName": "雷主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.144,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.66,
+        "liberDmg": 0.396,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1311": {
+      "name": "心-通用",
+      "roleName": "心",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.15,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.814,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1312": {
+      "name": "锁暝-通用",
+      "roleName": "锁暝",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.18,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2.2,
+        "critDmg": 1,
+        "energyRegen": 0.15,
+        "basicDmg": 0.9408,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.1344,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "liberDmg": "B",
+        "energyRegen": "B",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "basicDmg": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1402": {
+      "name": "秧秧-通用",
+      "roleName": "秧秧",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.33,
+        "heavyDmg": 0.165,
+        "resoSkiDmg": 0.165,
+        "liberDmg": 0.495,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "heavyDmg": "A",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1403": {
+      "name": "秋水-通用",
+      "roleName": "秋水",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0,
+        "basicDmg": 0.77,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.11,
+        "liberDmg": 0.11,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "liberDmg": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1404": {
+      "name": "忌炎-通用",
+      "roleName": "忌炎",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.165,
+        "heavyDmg": 0.715,
+        "resoSkiDmg": 0.33,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "B",
+        "resoSkiDmg": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1405": {
+      "name": "鉴心-通用",
+      "roleName": "鉴心",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0.55,
+        "resoSkiDmg": 0.275,
+        "liberDmg": 0.22,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "atkFlat": "S",
+        "critRate": "S",
+        "critDmg": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1406": {
+      "name": "风主-通用",
+      "roleName": "风主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.84,
+        "liberDmg": 0.216,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1407": {
+      "name": "夏空-通用",
+      "roleName": "夏空",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.506,
+        "heavyDmg": 0.363,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.627,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "heavyDmg": "B",
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1408": {
+      "name": "风主-通用",
+      "roleName": "风主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.84,
+        "liberDmg": 0.216,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1409": {
+      "name": "卡提希娅-通用",
+      "roleName": "卡提希娅",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0.01,
+        "hpPct": 1.1,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.1,
+        "basicDmg": 0.704,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.308,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "hpPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "hpFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1410": {
+      "name": "尤诺-通用",
+      "roleName": "尤诺",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.715,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1411": {
+      "name": "仇远-通用",
+      "roleName": "仇远",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0.561,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1412": {
+      "name": "西格莉卡-通用",
+      "roleName": "西格莉卡",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.8,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1413": {
+      "name": "清宵-通用",
+      "roleName": "清宵",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.09,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.187,
+        "heavyDmg": 0.306,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.2635,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "basicDmg": "B",
+        "liberDmg": "B",
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1501": {
+      "name": "光主-通用",
+      "roleName": "光主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.25,
+        "basicDmg": 0.165,
+        "heavyDmg": 0.165,
+        "resoSkiDmg": 0.66,
+        "liberDmg": 0.22,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "B",
+        "heavyDmg": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1502": {
+      "name": "光主-通用",
+      "roleName": "光主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.25,
+        "basicDmg": 0.165,
+        "heavyDmg": 0.165,
+        "resoSkiDmg": 0.66,
+        "liberDmg": 0.22,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "B",
+        "heavyDmg": "B",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1503": {
+      "name": "维里奈-通用",
+      "roleName": "维里奈",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.15,
+        "atkPct": 1.2,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "energyRegen": 1.2,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "atkFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1504": {
+      "name": "灯灯-通用",
+      "roleName": "灯灯",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.66,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.11,
+        "liberDmg": 0.385,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "liberDmg": "B",
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1505": {
+      "name": "守岸人-通用",
+      "roleName": "守岸人",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0.02,
+        "hpPct": 1.2,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 0,
+        "critDmg": 0.33,
+        "energyRegen": 1.1,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.385,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "hpPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "critDmg": "A",
+        "elemDmg": "A",
+        "liberDmg": "A",
+        "hpFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1506": {
+      "name": "菲比-通用",
+      "roleName": "菲比",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.1,
+        "basicDmg": 0.088,
+        "heavyDmg": 0.66,
+        "resoSkiDmg": 0.055,
+        "liberDmg": 0.187,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "B",
+        "resoSkiDmg": "B",
+        "liberDmg": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1507": {
+      "name": "赞妮-通用",
+      "roleName": "赞妮",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0.715,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.154,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1508": {
+      "name": "千咲-通用",
+      "roleName": "千咲",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.25,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.605,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1509": {
+      "name": "琳奈-通用",
+      "roleName": "琳奈",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.05,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.792,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.253,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "liberDmg": "B",
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1510": {
+      "name": "陆·赫斯-通用",
+      "roleName": "陆·赫斯",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.15,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0.847,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1511": {
+      "name": "露西-通用",
+      "roleName": "露西",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.11,
+        "atkPct": 1.2,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0,
+        "heavyDmg": 0.9,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1512": {
+      "name": "莉莉-通用",
+      "roleName": "莉莉",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0.0063,
+        "hpPct": 1.05,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 0.35,
+        "critDmg": 0.3,
+        "energyRegen": 1.1,
+        "basicDmg": 0,
+        "heavyDmg": 0.3168,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "hpPct",
+        "hpFlat",
+        "energyRegen",
+        "atkFlat"
+      ],
+      "tiers": {
+        "critRate": "A",
+        "critDmg": "A",
+        "elemDmg": "A",
+        "heavyDmg": "A",
+        "hpFlat": "S",
+        "energyRegen": "S"
+      }
+    },
+    "1601": {
+      "name": "桃祈-通用",
+      "roleName": "桃祈",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0,
+        "atkPct": 0,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0.15,
+        "defPct": 1.2,
+        "critRate": 1.4,
+        "critDmg": 0.7,
+        "energyRegen": 0.3,
+        "basicDmg": 1.2,
+        "heavyDmg": 0,
+        "resoSkiDmg": 1.2,
+        "liberDmg": 1.2,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "defPct",
+        "hpFlat",
+        "atkFlat"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "resoSkiDmg": "B",
+        "critRate": "A",
+        "critDmg": "A",
+        "basicDmg": "A",
+        "liberDmg": "A",
+        "elemDmg": "A",
+        "defFlat": "S"
+      }
+    },
+    "1602": {
+      "name": "丹瑾-通用",
+      "roleName": "丹瑾",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0.605,
+        "resoSkiDmg": 0.495,
+        "liberDmg": 0.165,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "resoSkiDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1603": {
+      "name": "椿-通用",
+      "roleName": "椿",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.15,
+        "basicDmg": 0.715,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0.275,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "liberDmg": "B",
+        "energyRegen": "B",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1604": {
+      "name": "暗主-通用",
+      "roleName": "暗主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.5,
+        "basicDmg": 0.275,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.22,
+        "liberDmg": 0.605,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "energyRegen": "A",
+        "basicDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1605": {
+      "name": "暗主-通用",
+      "roleName": "暗主",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.5,
+        "basicDmg": 0.275,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.22,
+        "liberDmg": 0.605,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "B",
+        "energyRegen": "A",
+        "basicDmg": "A",
+        "liberDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1606": {
+      "name": "洛可可-通用",
+      "roleName": "洛可可",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.3,
+        "basicDmg": 0,
+        "heavyDmg": 0.84,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "heavyDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1607": {
+      "name": "坎特蕾拉-通用",
+      "roleName": "坎特蕾拉",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0.5,
+        "basicDmg": 0.66,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "A",
+        "basicDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1608": {
+      "name": "弗洛洛-通用",
+      "roleName": "弗洛洛",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.1,
+        "atkPct": 1.1,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2,
+        "critDmg": 1,
+        "energyRegen": 0,
+        "basicDmg": 0,
+        "heavyDmg": 0,
+        "resoSkiDmg": 0.737,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "resoSkiDmg": "A",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "elemDmg": "S"
+      }
+    },
+    "1610": {
+      "name": "秧秧·玄翎-通用",
+      "roleName": "秧秧·玄翎",
+      "label": "通用",
+      "weights": {
+        "atkFlat": 0.095,
+        "atkPct": 0.96,
+        "hpFlat": 0,
+        "hpPct": 0,
+        "defFlat": 0,
+        "defPct": 0,
+        "critRate": 2.1,
+        "critDmg": 1,
+        "energyRegen": 0.2,
+        "basicDmg": 0.0735,
+        "heavyDmg": 0.945,
+        "resoSkiDmg": 0,
+        "liberDmg": 0,
+        "introDmg": 0,
+        "fixedDmg": 0,
+        "elemDmg": 0
+      },
+      "preferredMain": [
+        "atkPct",
+        "hpFlat",
+        "elemDmg",
+        "atkFlat",
+        "critDmg"
+      ],
+      "tiers": {
+        "energyRegen": "B",
+        "critRate": "S",
+        "critDmg": "S",
+        "atkFlat": "S",
+        "heavyDmg": "S",
+        "elemDmg": "S"
+      }
+    }
+  }
+}

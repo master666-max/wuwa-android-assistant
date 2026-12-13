@@ -38,7 +38,10 @@ object EchoScorer {
                 rolls = rolls,
                 weight = weight,
                 contribution = weight * rolls,
-                tier = tierOf(weight, maxWeight),
+                tier = when {
+                    sub.valid == false -> "C"
+                    else -> profile.tiers[sub.stat] ?: tierOf(weight, maxWeight)
+                },
             )
         }
 

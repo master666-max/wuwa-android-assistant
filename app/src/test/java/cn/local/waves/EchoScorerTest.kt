@@ -118,6 +118,13 @@ class EchoScorerTest {
     }
 
     @Test
+    fun profileTiersOverrideWeightRatio() {
+        val prof = critProfile.copy(tiers = mapOf(SubStat.CRIT_DMG to "B"))
+        val s = EchoScorer.score(echo(SubStat.CRIT_DMG to 10.0), prof, table)
+        assertEquals("B", s.details.first().tier)
+    }
+
+    @Test
     fun mainHitAddsBonus() {
         val withMain = EchoScorer.score(echo(SubStat.CRIT_RATE to 10.0, main = SubStat.CRIT_RATE), critProfile, table)
         val without = EchoScorer.score(echo(SubStat.CRIT_RATE to 10.0, main = SubStat.HP_PCT), critProfile, table)

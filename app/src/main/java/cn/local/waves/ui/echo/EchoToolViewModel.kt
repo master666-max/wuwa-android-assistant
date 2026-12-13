@@ -28,10 +28,13 @@ data class EchoUi(
     val combos: List<SonataCombo> = emptyList(),
     val profileId: String = "",
     val profiles: List<WeightProfile> = emptyList(),
+    val roleId: String? = null,
     val roleName: String? = null,
     val roleIcon: String? = null,
     /** 当前画像的词条权重（已按权重降序），用于展开口径。 */
     val weightRows: List<Pair<String, Double>> = emptyList(),
+    /** 当前画像的数据来源（角色专属时有值）。 */
+    val profileSource: String? = null,
 )
 
 class EchoToolViewModel : ViewModel() {
@@ -48,13 +51,18 @@ class EchoToolViewModel : ViewModel() {
 
     private fun reloadTable() {
         table = store.load()
-        val profile = ui.profileId.ifBlank { table.profiles.firstOrNull()?.id ?: "" }
-        ui = ui.copy(profiles = table.profiles, profileId = profile)
         recompute()
     }
 
-    private fun currentProfile(): WeightProfile? =
-        table.profiles.firstOrNull { it.id == ui.profileId } ?: table.profiles.firstOrNull()
+    /** 角色专属画像排在通用画像前面；角色未收录时只有通用画像。 */
+    private fun availableProfiles(): List<WeightProfile> =
+        (listOfNotNull(Graph.roleWeights.profileFor(ui.roleId)) + table.profiles)
+            .distinctBy { it.id }
+
+    private fun currentProfile(): WeightProfile? {
+        val profiles = availableProfiles()
+        return profiles.firstOrNull { it.id == ui.profileId } ?: profiles.firstOrNull()
+    }
 
     fun selectProfile(id: String) {
         ui = ui.copy(profileId = id)
@@ -77,12 +85,23 @@ class EchoToolViewModel : ViewModel() {
                 if (imported.isEmpty()) {
                     ui = ui.copy(loading = false, message = "该共鸣者没有可解析的声骸")
                 } else {
+                    val roleProfile = Graph.roleWeights.profileFor(charId)
+                    val switched = ui.roleId != null && ui.roleId != charId
+                    // 已有角色数据时整组替换，避免把两个角色的声骸混在同一套权重下评分。
+                    val nextEchoes = if (ui.roleId != null) imported else ui.echoes + imported
+                    val prefix = if (switched) "已切换到「${detail.name}」 · " else ""
                     ui = ui.copy(
                         loading = false,
-                        echoes = ui.echoes + imported,
-                        message = "已导入 ${imported.size} 枚",
+                        echoes = nextEchoes,
+                        message = prefix + if (roleProfile != null) {
+                            "已导入 ${imported.size} 枚 · 使用「${roleProfile.name}」权重"
+                        } else {
+                            "已导入 ${imported.size} 枚（该角色暂无专属权重，使用通用画像）"
+                        },
+                        roleId = charId,
                         roleName = detail.name,
                         roleIcon = detail.icon,
+                        profileId = roleProfile?.id ?: ui.profileId,
                     )
                     recompute()
                 }
@@ -112,9 +131,11 @@ class EchoToolViewModel : ViewModel() {
             echoes = emptyList(),
             scored = emptyList(),
             combos = emptyList(),
+            roleId = null,
             roleName = null,
             roleIcon = null,
         )
+        recompute()
     }
 
     fun setPerRoll(stat: SubStat, value: Double?) {
@@ -133,8 +154,10 @@ class EchoToolViewModel : ViewModel() {
     }
 
     private fun recompute() {
-        val profile = currentProfile() ?: run {
-            ui = ui.copy(scored = emptyList(), combos = emptyList())
+        val profiles = availableProfiles()
+        val profile = currentProfile()
+        if (profile == null) {
+            ui = ui.copy(profiles = profiles, scored = emptyList(), combos = emptyList())
             return
         }
         val scored = ui.echoes.map { EchoScorer.score(it, profile, table) }.sortedByDescending { it.total }
@@ -143,6 +166,13 @@ class EchoToolViewModel : ViewModel() {
             .filter { it.value > 0 }
             .sortedByDescending { it.value }
             .map { (stat, weight) -> (table.meta(stat)?.cnName ?: stat.key) to weight }
-        ui = ui.copy(scored = scored, combos = combos, weightRows = weightRows)
+        ui = ui.copy(
+            profiles = profiles,
+            profileId = profile.id,
+            scored = scored,
+            combos = combos,
+            weightRows = weightRows,
+            profileSource = profile.source,
+        )
     }
 }

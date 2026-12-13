@@ -11,6 +11,7 @@ import cn.local.waves.data.ScoreEchoApi
 import cn.local.waves.data.SecureStore
 import cn.local.waves.data.SettingsStore
 import cn.local.waves.data.WavesApi
+import cn.local.waves.engine.RoleWeightStore
 import cn.local.waves.engine.WeightStore
 
 object Graph {
@@ -31,6 +32,8 @@ object Graph {
     lateinit var raw: RawStore
         private set
     lateinit var weights: WeightStore
+        private set
+    lateinit var roleWeights: RoleWeightStore
         private set
     lateinit var waves: WavesApi
         private set
@@ -63,6 +66,7 @@ object Graph {
         settings = SettingsStore(appContext)
         raw = RawStore(cache)
         weights = WeightStore(appContext)
+        roleWeights = RoleWeightStore(appContext)
         waves = WavesApi(raw)
         scoreEcho = ScoreEchoApi(raw)
         kuro.rawSink = raw

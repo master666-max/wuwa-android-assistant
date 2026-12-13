@@ -485,6 +485,9 @@ private fun WeightCard(vm: EchoToolViewModel, ui: EchoUi) {
             color = TextSub,
             fontSize = 11.sp,
         )
+        ui.profileSource?.let {
+            Text("数据来源：$it", color = TextDim, fontSize = 10.sp)
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 2.dp)) {
             GhostButton(if (show) "收起权重" else "展开权重", { show = !show }, Modifier.weight(1f))
             GhostButton("恢复默认", { vm.resetOverrides() }, Modifier.weight(1f))

@@ -29,6 +29,13 @@
    - 角色：`/aki/roleBox/akiBox/*` 只认 `did + b-at` 的协议行为参考（仅行为事实，未复制代码）
    - https://github.com/xcw520/dsh-dania-theme
 
+6. **2-07665/ww-echo-policy-calculator**
+   - 协议：MIT（封装代码）；其中权重快照数据部分为 GPL-3.0
+   - 角色：提供 XWUID 角色专属权重快照（65 个角色，上游 XWUID-Resources commit `ce8fcc1`）；本项目的 `tools/weights/xwuid.json` 与生成的 `echo_role_weights.json` 由此而来
+   - https://github.com/2-07665/ww-echo-policy-calculator
+   - 上游资源：https://cnb.cool/loping151/XutheringWavesUID-Resources
+   - 许可证：`tools/weights/LICENSE-XWUID`
+
 ## 第三方库与资源
 
 - AndroidX / Jetpack Compose / Material 3 — Apache-2.0

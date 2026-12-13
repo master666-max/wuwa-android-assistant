@@ -74,6 +74,10 @@ data class WeightProfile(
     /** 该画像理想的主词条集合，命中给固定加分。 */
     val preferredMain: Set<SubStat>,
     val mainBonus: Double,
+    /** 角色专属权重自带的 S/A/B 词条梯度；空则按权重比例推导。 */
+    val tiers: Map<SubStat, String> = emptyMap(),
+    /** 数据来源说明（角色画像展示用）。 */
+    val source: String? = null,
 )
 
 /** 单条副词条的明细：档位、权重、贡献分与词条梯度（S/A/B/C）。 */

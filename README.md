@@ -16,6 +16,7 @@
 | [erzaozi/waves-plugin](https://github.com/erzaozi/waves-plugin) | AGPL-3.0 | 声骸评分权重与词条梯度的展示参考 |
 | [TomyJan/Yunzai-Kuro-Plugin](https://github.com/TomyJan/Yunzai-Kuro-Plugin) | MPL-2.0 | 抽卡记录、签到等功能的字段结构参考 |
 | [xcw520/dsh-dania-theme](https://github.com/xcw520/dsh-dania-theme) | 无标准 LICENSE | `roleBox` 接口只认 `did + b-at` 的协议行为参考 |
+| [2-07665/ww-echo-policy-calculator](https://github.com/2-07665/ww-echo-policy-calculator) | MIT（数据部分 GPL-3.0） | 角色专属声骸权重快照（65 个角色） |
 
 因为上游核心项目为 GPL-3.0，本项目同样以 **GPL-3.0** 发布；上游项目名称与协议见 [NOTICE.md](NOTICE.md)。如果你要再分发，请保留本文件与 NOTICE 中的署名。
 
@@ -30,6 +31,8 @@
 - **设置**：后台签到/体力提醒（WorkManager）、导出打码、ROM 保活引导。
 
 声骸评分支持逐词条档位（×N 档）、词条贡献分、按角色 `valid` 标记的 S/A/B/C 梯度、SSS/SS/S/A/B/C 评级、主词条命中加分，以及 3+2 套装组合方案。
+
+内置 **65 个角色的专属权重**（来自 XWUID 权重快照，按角色自动匹配，词条梯度和推荐主词条也按角色取），未收录的新角色回退到通用画像（双爆输出 / 泛用过渡），权重页可手动覆盖。
 
 ## 界面预览
 
@@ -72,8 +75,10 @@ app/src/main/java/cn/local/waves/
   engine/     声骸评分与 3+2 优化（纯 Kotlin，可 JVM 单测）
   ui/         Compose 页面与设计系统
   worker/     后台任务
-app/src/main/assets/game/   声骸权重种子表（tools/gen_assets.mjs 生成）
+app/src/main/assets/game/   声骸权重种子表 + 角色专属权重（生成）
 tools/gen_assets.mjs        重新生成种子表
+tools/gen_role_weights.mjs  由 tools/weights/xwuid.json 生成角色专属权重
+tools/weights/              XWUID 权重快照与 GPL-3.0 许可证
 ```
 
 ## 免责声明
@@ -82,4 +87,4 @@ tools/gen_assets.mjs        重新生成种子表
 
 ## License
 
-[GPL-3.0](LICENSE)。字体 Oswald、JetBrains Mono 使用 SIL Open Font License 1.1，许可证随字体放在 `app/src/main/assets/licenses/`。
+[GPL-3.0](LICENSE)。字体 Oswald、JetBrains Mono 使用 SIL Open Font License 1.1，许可证随字体放在 `app/src/main/assets/licenses/`。角色专属权重数据来自 XWUID-Resources（GPL-3.0），许可证与来源说明见 `tools/weights/`。
