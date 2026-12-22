@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,6 +41,8 @@ import cn.local.waves.data.ChainInfo
 import cn.local.waves.data.EchoSlot
 import cn.local.waves.data.RoleDetail
 import cn.local.waves.data.SkillInfo
+import cn.local.waves.engine.DamageZoneCalc
+import cn.local.waves.engine.DamageZones
 import cn.local.waves.ui.common.ErrorBanner
 import cn.local.waves.ui.common.Metric
 import cn.local.waves.ui.common.PanelCard
@@ -61,6 +64,7 @@ import cn.local.waves.ui.theme.TextSub
 import cn.local.waves.ui.theme.Tile
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 @Composable
 fun CharacterDetailScreen(
@@ -131,6 +135,11 @@ fun CharacterDetailScreen(
                                 }
                             }
                         }
+                    }
+                }
+                DamageZoneCalc.compute(detail.attributes, detail.attribute)?.let { zones ->
+                    item {
+                        DamageZonesCard(zones, Modifier.padding(horizontal = 16.dp))
                     }
                 }
                 detail.weapon?.let { weapon ->
@@ -262,8 +271,119 @@ private fun Hero(detail: RoleDetail) {
 }
 
 @Composable
-private fun AttrCell(name: String, value: String, modifier: Modifier = Modifier) {
+private fun DamageZonesCard(zones: DamageZones, modifier: Modifier = Modifier) {
+    PanelCard(title = "伤害乘区", en = "DAMAGE ZONES", modifier = modifier) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ZoneTile(
+                label = "暴击期望",
+                value = fmtX(zones.critExpected),
+                sub = "暴击 ${fmtPct(zones.critRate)} · 暴伤 ${fmtPct(zones.critDmg)}",
+                modifier = Modifier.weight(1f),
+            )
+            ZoneTile(
+                label = "属伤增伤区",
+                value = fmtX(zones.elemZone),
+                sub = "${zones.elemLabel} ${fmtPct(zones.elemBonus, plus = true)}",
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ZoneHeader("技能", TextAlign.Start, Modifier.weight(1.1f))
+            ZoneHeader("技能加成", TextAlign.End, Modifier.width(58.dp))
+            ZoneHeader("增伤区", TextAlign.End, Modifier.width(50.dp))
+            ZoneHeader("综合指数", TextAlign.End, Modifier.width(66.dp))
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            zones.rows.forEach { row ->
+                val shape = CutCornerShape(topEnd = 8.dp)
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(shape)
+                        .background(Tile)
+                        .border(1.dp, Stroke, shape)
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(row.skill, color = TextMain, fontSize = 12.sp, modifier = Modifier.weight(1.1f))
+                    Text(
+                        fmtPct(row.skillBonus, plus = true),
+                        color = TextSub,
+                        fontSize = 11.sp,
+                        fontFamily = TechFont,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.width(58.dp),
+                    )
+                    Text(
+                        fmtX(row.zone),
+                        color = Accent,
+                        fontSize = 11.sp,
+                        fontFamily = TechFont,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.width(50.dp),
+                    )
+                    Text(
+                        fmtInt(row.index),
+                        color = Gold,
+                        fontSize = 12.sp,
+                        fontFamily = TechFont,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.width(66.dp),
+                    )
+                }
+            }
+        }
+        Text(
+            "综合指数 = 面板攻击 ${fmtInt(zones.attack)} × 暴击期望 × 增伤区。仅面板乘区估算，不含技能倍率、防御/抗性、队友与触发类 buff，用于横向比较配置。",
+            color = TextDim,
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+        )
+    }
+}
+
+@Composable
+private fun ZoneTile(label: String, value: String, sub: String, modifier: Modifier = Modifier) {
     val shape = CutCornerShape(topEnd = 8.dp)
+    Column(
+        modifier
+            .clip(shape)
+            .background(Tile)
+            .border(1.dp, Stroke, shape)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(label, color = TextDim, fontSize = 10.sp, maxLines = 1)
+        Text(
+            value,
+            color = Gold,
+            fontFamily = TechFont,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+        )
+        Text(sub, color = TextSub, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun ZoneHeader(text: String, align: TextAlign, modifier: Modifier = Modifier) {
+    Text(text, color = TextDim, fontSize = 10.sp, textAlign = align, modifier = modifier)
+}
+
+private fun fmtX(value: Double): String = String.format(Locale.US, "%.2f×", value)
+
+private fun fmtPct(value: Double, plus: Boolean = false): String =
+    String.format(Locale.US, if (plus) "+%.1f%%" else "%.1f%%", value * 100)
+
+private fun fmtInt(value: Double): String = String.format(Locale.US, "%.0f", value)
+
+@Composable
+private fun AttrCell(name: String, value: String, modifier: Modifier = Modifier) {    val shape = CutCornerShape(topEnd = 8.dp)
     Column(
         modifier
             .clip(shape)
