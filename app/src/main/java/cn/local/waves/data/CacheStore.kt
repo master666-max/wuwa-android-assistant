@@ -113,6 +113,21 @@ class CacheStore(context: Context) : SQLiteOpenHelper(context, "cache.db", null,
         writableDatabase.delete("snapshot", "uid = ?", arrayOf(uid))
     }
 
+    /** 读取某类快照下某账号的全部条目（sub_key → payload），忽略 TTL。 */
+    fun payloads(type: String, uid: String): List<Pair<String, String>> {
+        val result = mutableListOf<Pair<String, String>>()
+        readableDatabase.query(
+            "snapshot",
+            arrayOf("sub_key", "payload"),
+            "type = ? AND uid = ?",
+            arrayOf(type, uid),
+            null, null, null,
+        ).use { cursor ->
+            while (cursor.moveToNext()) result.add(cursor.getString(0) to cursor.getString(1))
+        }
+        return result
+    }
+
     fun clearAllSnapshots() {
         writableDatabase.delete("snapshot", null, null)
     }

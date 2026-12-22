@@ -36,6 +36,14 @@ data class WeaponInfo(
     val effect: String?,
 )
 
+/** 角色图墙卡片用的武器摘要（名称 + 谐振/精炼等级）。 */
+data class WeaponBrief(
+    val charId: String,
+    val name: String,
+    val reson: Int,
+    val at: Long,
+)
+
 data class ChainInfo(
     val name: String,
     val order: Int,

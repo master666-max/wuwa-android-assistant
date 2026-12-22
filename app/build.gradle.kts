@@ -14,8 +14,8 @@ android {
         applicationId = "cn.local.waves"
         minSdk = 26
         targetSdk = 35
-        versionCode = 15
-        versionName = "0.3.6"
+        versionCode = 16
+        versionName = "0.3.7"
     }
 
     buildTypes {

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cn.local.waves.data.RoleSummary
+import cn.local.waves.data.WeaponBrief
 import cn.local.waves.ui.common.ChoiceChip
 import cn.local.waves.ui.common.EmptyState
 import cn.local.waves.ui.common.ErrorBanner
@@ -118,6 +119,15 @@ fun CharacterListScreen(
                 }
             }
 
+            ui.weaponStatus?.let { status ->
+                Text(
+                    status,
+                    color = TextDim,
+                    fontSize = 10.sp,
+                    modifier = Modifier.padding(bottom = 6.dp),
+                )
+            }
+
             Refreshable(
                 refreshing = ui.loading && ui.roles.isEmpty(),
                 onRefresh = { vm.load() },
@@ -150,7 +160,7 @@ fun CharacterListScreen(
                             contentPadding = PaddingValues(top = 2.dp, bottom = 28.dp),
                         ) {
                             items(roles, key = { it.roleId }) { role ->
-                                RoleCard(role = role, onClick = { onOpen(role.roleId) })
+                                RoleCard(role = role, weapon = ui.weapons[role.roleId], onClick = { onOpen(role.roleId) })
                             }
                         }
                     }
@@ -161,7 +171,7 @@ fun CharacterListScreen(
 }
 
 @Composable
-private fun RoleCard(role: RoleSummary, onClick: () -> Unit) {
+private fun RoleCard(role: RoleSummary, weapon: WeaponBrief?, onClick: () -> Unit) {
     val shape = CutCornerShape(topEnd = 14.dp)
     val starColor = when {
         role.star >= 5 -> Rarity5
@@ -230,6 +240,19 @@ private fun RoleCard(role: RoleSummary, onClick: () -> Unit) {
             Row {
                 Text("Lv.${role.level}", color = TextSub, fontSize = 10.sp, fontFamily = cn.local.waves.ui.theme.TechFont)
                 Text(" · ${role.chain}链", color = Accent.copy(alpha = 0.85f), fontSize = 10.sp)
+            }
+            weapon?.let { w ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        w.name,
+                        color = TextSub,
+                        fontSize = 9.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    Text(" 精${w.reson}", color = Gold, fontSize = 9.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
     }

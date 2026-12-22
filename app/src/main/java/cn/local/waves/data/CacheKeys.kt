@@ -22,6 +22,7 @@ object CacheKeys {
     const val HOLOGRAM = "hologram"
     const val ROLE_SUMMARIES = "role_summaries"
     const val ROLE_DETAIL = "role_detail"
+    const val ROLE_WEAPON = "role_weapon"
     const val NEWS_LIST = "news_list"
     const val NEWS_DETAIL = "news_detail"
     const val WIKI_TREE = "wiki_tree"
